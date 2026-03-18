@@ -1,0 +1,23 @@
+- name: Configurar servidores web
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Instalar nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copiar pagina personalizada
+      copy:
+        content: "<h1>¡Hola! Este es el servidor de Nicol configurado por Ansible</h1>"
+        dest: /var/www/html/index.nginx-debian.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Asegurar que nginx este corriendo
+      service:
+        name: nginx
+        state: started
+        enabled: true
